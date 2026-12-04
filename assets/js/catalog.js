@@ -6,28 +6,22 @@ window.KSB_CATEGORIES = [
         "is_new": false,
         "links": [
             {"id": 101, "name": "BdCinema", "url": "http://10.253.253.244/", "direct_url": "http://10.253.253.244/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 120, "name": "Magic Live TV", "url": "http://172.31.235.10/", "direct_url": "http://172.31.235.10/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 121, "name": "Mega-TV", "url": "http://172.16.200.206/", "direct_url": "http://172.16.200.206/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 123, "name": "Applo TV", "url": "http://10.30.30.30/", "direct_url": "http://10.30.30.30/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 102, "name": "XTREMEX TV", "url": "https://xtremextv.vercel.app/", "direct_url": "https://xtremextv.vercel.app/", "icon": "tv", "badge": "", "is_new": true},
             {"id": 103, "name": "BDIPTV", "url": "http://tv.bdiptv.net/", "direct_url": "http://tv.bdiptv.net/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 104, "name": "QUICK TV", "url": "http://172.19.17.28/", "direct_url": "http://172.19.17.28/", "icon": "monitor-play", "badge": "", "is_new": false},
-            {"id": 105, "name": "LIVE SPORTS 1", "url": "http://10.47.57.10/", "direct_url": "http://10.47.57.10/", "icon": "play-circle", "badge": "", "is_new": false},
             {"id": 106, "name": "CLOUD TV", "url": "http://172.19.178.180/", "direct_url": "http://172.19.178.180/", "icon": "cloud", "badge": "", "is_new": false},
-            {"id": 107, "name": "LIVE SPORTS 2", "url": "http://172.16.200.211/", "direct_url": "http://172.16.200.211/", "icon": "play-circle", "badge": "", "is_new": false},
             {"id": 108, "name": "Redforce", "url": "http://redforce.live/", "direct_url": "http://redforce.live/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 109, "name": "Jaltrapala", "url": "http://jatrapala.com/live-tv.html", "direct_url": "http://jatrapala.com/live-tv.html", "icon": "globe", "badge": "", "is_new": false},
             {"id": 110, "name": "BanglaTube", "url": "http://172.50.50.8/", "direct_url": "http://172.50.50.8/", "icon": "monitor-play", "badge": "", "is_new": false},
             {"id": 111, "name": "Ideal TV", "url": "http://172.16.60.2/", "direct_url": "http://172.16.60.2/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 119, "name": "plusbox", "url": "https://plusbox.tv/", "direct_url": "https://plusbox.tv/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 112, "name": "Nethome", "url": "http://172.16.200.205/", "direct_url": "http://172.16.200.205/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 113, "name": "Tv Portal", "url": "http://198.195.239.50/", "direct_url": "http://198.195.239.50/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 114, "name": "FUN TIME TV", "url": "http://172.20.21.22/live_tv.php?key=1", "direct_url": "http://172.20.21.22/live_tv.php?key=1", "icon": "monitor-play", "badge": "", "is_new": false},
-            {"id": 115, "name": "Deltainfo", "url": "http://iptv.deltainfonet.com/", "direct_url": "http://iptv.deltainfonet.com/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 116, "name": "KSB NET TV", "url": "http://tv.ksbnet.net/", "direct_url": "http://tv.ksbnet.net/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 118, "name": "ANTBD", "url": "http://172.17.50.112/", "direct_url": "http://172.17.50.112/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 120, "name": "Magic Live TV", "url": "http://172.31.235.10/", "direct_url": "http://172.31.235.10/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 121, "name": "Mega-TV", "url": "http://172.16.200.206/", "direct_url": "http://172.16.200.206/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 122, "name": "Next Play", "url": "http://172.16.17.16/", "direct_url": "http://172.16.17.16/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 123, "name": "Applo TV", "url": "http://10.30.30.30/", "direct_url": "http://10.30.30.30/", "icon": "tv", "badge": "", "is_new": false}
+            {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "icon": "tv", "badge": "", "is_new": false}
         ]
     },
     {
@@ -94,7 +88,13 @@ window.KSB_CATEGORIES = [
             {"id": 307, "name": "Cloud TV Box", "url": "http://172.19.178.180/", "direct_url": "http://172.19.178.180/", "icon": "cloud", "badge": "TV Box", "is_new": false},
             {"id": 308, "name": "LIVE TV", "url": "https://torongoplus.vercel.app/", "direct_url": "https://torongoplus.vercel.app/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 309, "name": "Bongo Tv", "url": "https://wil1li1liliil1lii1lil1i1lilil.c3ryzwftlmltb3r2lm5lda.online/", "direct_url": "https://wil1li1liliil1lii1lil1i1lilil.c3ryzwftlmltb3r2lm5lda.online/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 310, "name": "Imotv", "url": "https://imotv.net", "direct_url": "https://imotv.net", "icon": "tv", "badge": "", "is_new": false}
+            {"id": 310, "name": "Imotv", "url": "https://imotv.net", "direct_url": "https://imotv.net", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 122, "name": "Next Play", "url": "http://172.16.17.16/", "direct_url": "http://172.16.17.16/", "icon": "tv", "badge": "Timed out", "is_new": false},
+            {"id": 105, "name": "LIVE SPORTS 1", "url": "http://10.47.57.10/", "direct_url": "http://10.47.57.10/", "icon": "play-circle", "badge": "Timed out", "is_new": false},
+            {"id": 107, "name": "LIVE SPORTS 2", "url": "http://172.16.200.211/", "direct_url": "http://172.16.200.211/", "icon": "play-circle", "badge": "Timed out", "is_new": false},
+            {"id": 118, "name": "ANTBD", "url": "http://172.17.50.112/", "direct_url": "http://172.17.50.112/", "icon": "tv", "badge": "Timed out", "is_new": false},
+            {"id": 115, "name": "Deltainfo", "url": "http://iptv.deltainfonet.com/", "direct_url": "http://iptv.deltainfonet.com/", "icon": "tv", "badge": "DNS error", "is_new": false},
+            {"id": 119, "name": "plusbox", "url": "https://plusbox.tv/", "direct_url": "https://plusbox.tv/", "icon": "tv", "badge": "Restricted network", "is_new": false}
         ]
     },
     {
@@ -108,7 +108,20 @@ window.KSB_CATEGORIES = [
             {"id": 403, "name": "Falcon Cast TV", "url": "https://raw.githubusercontent.com/falconcasthoster/letestrelease/refs/heads/main/Falcon_(V4.2).apk", "direct_url": "https://raw.githubusercontent.com/falconcasthoster/letestrelease/refs/heads/main/Falcon_(V4.2).apk", "icon": "download", "badge": "", "is_new": false},
             {"id": 404, "name": "QuickTV APK", "url": "http://172.19.17.2:8070/app/", "direct_url": "http://172.19.17.2:8070/app/", "icon": "download", "badge": "", "is_new": false},
             {"id": 405, "name": "LIVE TV App", "url": "http://10.99.99.10/LiveTV.apk", "direct_url": "http://10.99.99.10/LiveTV.apk", "icon": "download", "badge": "", "is_new": false},
-            {"id": 406, "name": "Smart Tube", "url": "https://github.com/yuliskov/SmartTube/releases/latest", "direct_url": "https://github.com/yuliskov/SmartTube/releases/latest", "icon": "download", "badge": "Official Releases", "is_new": false}
+            {"id": 406, "name": "Smart Tube", "url": "https://github.com/yuliskov/SmartTube/releases/latest", "direct_url": "https://github.com/yuliskov/SmartTube/releases/latest", "icon": "download", "badge": "Official Releases", "is_new": false},
+            {"id": 407, "name": "Magic TV Live APK", "url": "http://172.16.200.200/uploads/1796327910978_eungyednbyi.apk", "direct_url": "http://172.16.200.200/uploads/1796327910978_eungyednbyi.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 408, "name": "Mega TV APK (TV)", "url": "http://172.16.200.200/uploads/1796325645975_yar3xnuad7p.apk", "direct_url": "http://172.16.200.200/uploads/1796325645975_yar3xnuad7p.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 409, "name": "Mega TV APK (Phone)", "url": "http://172.16.200.200/uploads/1796325342930_zagy1l5jdvt.apk", "direct_url": "http://172.16.200.200/uploads/1796325342930_zagy1l5jdvt.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 410, "name": "X-Stream Live APK", "url": "http://172.16.200.200/uploads/1795889924057_dfku19rszf6.apk", "direct_url": "http://172.16.200.200/uploads/1795889924057_dfku19rszf6.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 411, "name": "Next Play APK", "url": "http://172.16.200.200/uploads/1794597897067_zt1kgge9iag.apk", "direct_url": "http://172.16.200.200/uploads/1794597897067_zt1kgge9iag.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 412, "name": "Applo TV APK", "url": "http://172.16.200.200/uploads/1787260480914_uzs3sfc4gze.apk", "direct_url": "http://172.16.200.200/uploads/1787260480914_uzs3sfc4gze.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 413, "name": "Cloude TV APK", "url": "http://172.16.200.200/uploads/1786210798314_2rmjf4wpdys.apk", "direct_url": "http://172.16.200.200/uploads/1786210798314_2rmjf4wpdys.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 414, "name": "NETeBD APK", "url": "http://172.16.200.200/uploads/1786210878871_aa2z6dbewb.apk", "direct_url": "http://172.16.200.200/uploads/1786210878871_aa2z6dbewb.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 415, "name": "Xtream TV APK", "url": "http://172.16.200.200/uploads/1780920383325_el7b0cda9in.apk", "direct_url": "http://172.16.200.200/uploads/1780920383325_el7b0cda9in.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 416, "name": "Quick TV APK (MEGA FTP)", "url": "http://172.16.200.200/uploads/1757919098443_rq0f1mc0efq.apk", "direct_url": "http://172.16.200.200/uploads/1757919098443_rq0f1mc0efq.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 417, "name": "Murgi Live APK", "url": "http://172.16.200.200/uploads/1757909362369_pfbuljmf6ae.apk", "direct_url": "http://172.16.200.200/uploads/1757909362369_pfbuljmf6ae.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 418, "name": "LVApps APK", "url": "http://172.16.200.200/uploads/1757909371911_ah7tfrchmoe.apk", "direct_url": "http://172.16.200.200/uploads/1757909371911_ah7tfrchmoe.apk", "icon": "download", "badge": "APK", "is_new": false},
+            {"id": 419, "name": "Funtime App APK", "url": "http://172.16.200.200/uploads/1757909383528_iaf4xfyfq7e.apk", "direct_url": "http://172.16.200.200/uploads/1757909383528_iaf4xfyfq7e.apk", "icon": "download", "badge": "APK", "is_new": false}
         ]
     }
 ];
