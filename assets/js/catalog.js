@@ -23,7 +23,11 @@ window.KSB_CATEGORIES = [
             {"id": 115, "name": "Deltainfo", "url": "http://iptv.deltainfonet.com/", "direct_url": "http://iptv.deltainfonet.com/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 116, "name": "KSB NET TV", "url": "http://tv.ksbnet.net/", "direct_url": "http://tv.ksbnet.net/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 118, "name": "ANTBD", "url": "http://172.17.50.112/", "direct_url": "http://172.17.50.112/", "icon": "tv", "badge": "", "is_new": false}
+            {"id": 118, "name": "ANTBD", "url": "http://172.17.50.112/", "direct_url": "http://172.17.50.112/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 120, "name": "Magic Live TV", "url": "http://172.31.235.10/", "direct_url": "http://172.31.235.10/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 121, "name": "Mega-TV", "url": "http://172.16.200.206/", "direct_url": "http://172.16.200.206/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 122, "name": "Next Play", "url": "http://172.16.17.16/", "direct_url": "http://172.16.17.16/", "icon": "tv", "badge": "", "is_new": false},
+            {"id": 123, "name": "Applo TV", "url": "http://10.30.30.30/", "direct_url": "http://10.30.30.30/", "icon": "tv", "badge": "", "is_new": false}
         ]
     },
     {
@@ -67,7 +71,13 @@ window.KSB_CATEGORIES = [
             {"id": 234, "name": "FTP ZONE", "url": "http://103.225.94.27/mediaserver/", "direct_url": "http://103.225.94.27/mediaserver/", "icon": "server", "badge": "", "is_new": false},
             {"id": 235, "name": "Murgi live", "url": "http://murgi.live", "direct_url": "http://murgi.live", "icon": "play-circle", "badge": "", "is_new": false},
             {"id": 236, "name": "NowHD TIME", "url": "https://nowhdtime.com.bd/", "direct_url": "https://nowhdtime.com.bd/", "icon": "film", "badge": "", "is_new": false},
-            {"id": 237, "name": "Relax Time", "url": "http://10.100.100.10/", "direct_url": "http://10.100.100.10/", "icon": "monitor-play", "badge": "", "is_new": false}
+            {"id": 237, "name": "Relax Time", "url": "http://10.100.100.10/", "direct_url": "http://10.100.100.10/", "icon": "monitor-play", "badge": "", "is_new": false},
+            {"id": 238, "name": "NETeBD Plex", "url": "http://172.16.200.204/", "direct_url": "http://172.16.200.204/", "icon": "server", "badge": "", "is_new": false},
+            {"id": 239, "name": "WOW Movies", "url": "http://172.27.27.84/", "direct_url": "http://172.27.27.84/", "icon": "server", "badge": "", "is_new": false},
+            {"id": 240, "name": "Movies Mazic", "url": "http://moviemazic.xyz/", "direct_url": "http://moviemazic.xyz/", "icon": "server", "badge": "", "is_new": false},
+            {"id": 241, "name": "Rong-Song", "url": "http://172.31.255.238/", "direct_url": "http://172.31.255.238/", "icon": "server", "badge": "", "is_new": false},
+            {"id": 242, "name": "Towkai Plex", "url": "http://mm.towkai.com/", "direct_url": "http://mm.towkai.com/", "icon": "server", "badge": "", "is_new": false},
+            {"id": 243, "name": "Naturalbd", "url": "http://naturalbd.com/", "direct_url": "http://naturalbd.com/", "icon": "server", "badge": "", "is_new": false}
         ]
     },
     {
