@@ -5,6 +5,8 @@ window.KSB_CATEGORIES = [
         "icon": "tv",
         "is_new": false,
         "links": [
+            {"id":129,"name":"JagoBD","url":"https://www.jagobd.com/","direct_url":"https://www.jagobd.com/","icon":"tv","badge":"ATN News লাইভ যাচাই ✓","is_new":false},
+            {"id":130,"name":"Rangdhonu Live","url":"https://www.rangdhonu.live/","direct_url":"https://www.rangdhonu.live/","icon":"tv","badge":"BTV লাইভ যাচাই ✓","is_new":false},
             {"id": 101, "name": "BdCinema", "url": "http://10.253.253.244/", "direct_url": "http://10.253.253.244/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 120, "name": "Magic Live TV", "url": "http://172.31.235.10/", "direct_url": "http://172.31.235.10/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 121, "name": "Mega-TV", "url": "http://172.16.200.206/", "direct_url": "http://172.16.200.206/", "icon": "tv", "badge": "", "is_new": false},
@@ -29,6 +31,11 @@ window.KSB_CATEGORIES = [
         "icon": "film",
         "is_new": false,
         "links": [
+            {"id":250,"name":"FTPBD Movies","url":"https://www.ftpbd.net/","direct_url":"https://www.ftpbd.net/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
+            {"id":251,"name":"CTGMovies","url":"https://ctgmovies.com/","direct_url":"https://ctgmovies.com/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
+            {"id":252,"name":"Plus Net FS","url":"https://fs.plus.net.bd/","direct_url":"https://fs.plus.net.bd/","icon":"server","badge":"ফাইল তালিকা যাচাই ✓","is_new":false},
+            {"id":253,"name":"FTPBD Index","url":"https://server3.ftpbd.net/","direct_url":"https://server3.ftpbd.net/","icon":"server","badge":"ইনডেক্স যাচাই ✓","is_new":false},
+            {"id":254,"name":"CTG Hut (MediaLoop)","url":"https://ctghut.com/","direct_url":"https://ctghut.com/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
             {"id": 201, "name": "ICC FTP", "url": "http://10.16.100.244/dashboard.php?session=1&category=0", "direct_url": "http://10.16.100.244/dashboard.php?session=1&category=0", "icon": "server", "badge": "", "is_new": false},
             {"id": 202, "name": "Sam FTP", "url": "http://172.16.50.4/", "direct_url": "http://172.16.50.4/", "icon": "server", "badge": "", "is_new": false},
             {"id": 203, "name": "Discovery CDN", "url": "https://discoveryftp.net/", "direct_url": "https://discoveryftp.net/", "icon": "globe", "badge": "", "is_new": false},

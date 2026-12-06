@@ -522,6 +522,8 @@
         // DATA CATEGORIES (All 71 Links)
         const categories = {
             "Live TV": [
+                { name: 'JagoBD', url: 'https://www.jagobd.com/', icon: '📺', badge: 'ATN News লাইভ যাচাই ✓' },
+                { name: 'Rangdhonu Live', url: 'https://www.rangdhonu.live/', icon: '📺', badge: 'BTV লাইভ যাচাই ✓' },
                 { name: 'BdCinema', url: 'http://10.253.253.244/', icon: '📺' },
                 { name: 'Magic Live TV', url: 'http://172.31.235.10/', icon: '📺' },
                 { name: 'Mega-TV', url: 'http://172.16.200.206/', icon: '📺' },
@@ -541,6 +543,11 @@
                 { name: 'BAS NET TV', url: 'http://10.99.99.99/', icon: '📺' }
             ],
             "Movie & FTP Servers": [
+                { name: 'FTPBD Movies', url: 'https://www.ftpbd.net/', icon: '🗂️', badge: 'ক্যাটালগ যাচাই ✓' },
+                { name: 'CTGMovies', url: 'https://ctgmovies.com/', icon: '🗂️', badge: 'ক্যাটালগ যাচাই ✓' },
+                { name: 'Plus Net FS', url: 'https://fs.plus.net.bd/', icon: '🗂️', badge: 'ফাইল তালিকা যাচাই ✓' },
+                { name: 'FTPBD Index', url: 'https://server3.ftpbd.net/', icon: '🗂️', badge: 'ইনডেক্স যাচাই ✓' },
+                { name: 'CTG Hut (MediaLoop)', url: 'https://ctghut.com/', icon: '🗂️', badge: 'ক্যাটালগ যাচাই ✓' },
                 { name: 'ICC FTP', url: 'http://10.16.100.244/dashboard.php?session=1&category=0', icon: '🗂️' },
                 { name: 'Sam FTP', url: 'http://172.16.50.4/', icon: '☁️' },
                 { name: 'Discovery CDN', url: 'https://discoveryftp.net/', icon: '🌐' },
@@ -668,7 +675,7 @@
                 <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="tv-card" tabindex="0" data-name="${site.name.toLowerCase()}">
                     ${site.badge ? `<span class="badge">${site.badge}</span>` : ''}
                     <div class="icon-wrap" aria-hidden="true"><span class="icon">${site.icon || '🔗'}</span></div>
-                    <div class="name">${site.name}</div>
+                    <div class="name">${site.name}${site.badge ? `<small style="display:block">${site.badge}</small>` : ''}</div>
                 </a>
             `;
         }
