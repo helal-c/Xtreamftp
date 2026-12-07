@@ -1,4 +1,4 @@
-var CACHE_NAME = 'xtremex-portal-v3.0.4';
+var CACHE_NAME = 'xtremex-portal-v3.0.5';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ var CORE_ASSETS = [
   './design3.html',
   './manifest.json',
   './assets/css/style06c8.css?v=3.0.0',
-  './assets/js/catalog.js?v=3.0.4',
+  './assets/js/catalog.js?v=3.0.5',
   './assets/js/app06c8.js?v=3.0.0',
   './assets/js/unpkg.com_lucide@latest.js',
   './assets/icons/icon-192.png',
