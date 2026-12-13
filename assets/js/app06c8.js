@@ -1,8 +1,7 @@
 // Xtreme'x portal frontend. Catalog data is loaded from assets/js/catalog.js.
 // Rewritten in plain ES5 (no let/const, arrow functions, template literals,
 // nullish coalescing, NodeList.forEach, Array.from, etc.) so it keeps working
-// on old / Smart TV browsers with outdated JS engines. Functionality is
-// identical to the previous version.
+// on old / Smart TV browsers with outdated JS engines.
 
 (function () {
     'use strict';
@@ -67,7 +66,11 @@
             var icon = escapeHtml(site.icon || 'globe');
             var badgeText = String(site.badge || '').trim();
             var badgeLabel = badgeText || (site.is_new ? 'NEW' : '');
-            var badge = badgeLabel ? '<span class="new-badge" style="margin-left:.5rem;">' + escapeHtml(badgeLabel) + '</span>' : '';
+            var badge = badgeLabel ? '<span class="directory-badge">' + escapeHtml(badgeLabel) + '</span>' : '';
+            var officialUrl = site.official_url ? safeUrl(site.official_url) : '#';
+            var officialLink = officialUrl === '#' ? '' :
+                '<a class="card-official" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">Official link</a>';
+            var host = cleanDirectUrl.replace(/^https?:\/\//i, '').split(/[/?#]/)[0];
 
             // Note: the copy URL is stored in a data-* attribute (read as plain
             // text via getAttribute) rather than an inline onclick="" handler.
@@ -77,21 +80,25 @@
             // onclick="" can break out of the JS string and execute arbitrary
             // script. Using a data attribute avoids that risk entirely.
             html +=
-                '<a href="' + url + '" target="_blank" rel="noopener noreferrer" class="site-card" data-name="' + name.toLowerCase() + '" data-url="' + directUrl + '">' +
-                    '<button type="button" class="card-copy" title="Copy URL" aria-label="Copy ' + name + ' URL" data-copy-url="' + directUrl + '"><i class="fas fa-copy"></i></button>' +
+                '<article class="site-card" data-search="' + escapeHtml([site.name, cleanUrl, cleanDirectUrl, officialUrl, badgeLabel].join(' ')) + '">' +
+                    '<div class="directory-card-top">' +
                     '<div class="card-icon"><i data-lucide="' + icon + '" style="width:20px;height:20px;"></i></div>' +
-                    '<span class="card-name">' + name + badge + '</span>' +
-                '</a>';
+                    '<button type="button" class="card-copy" title="Copy URL" aria-label="Copy ' + name + ' URL" data-copy-url="' + directUrl + '"><i class="fas fa-copy" aria-hidden="true"></i></button>' +
+                    '</div>' +
+                    '<h3 class="card-name"><a class="card-open" href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '</a></h3>' +
+                    badge +
+                    '<div class="directory-card-bottom"><span class="card-host" title="' + directUrl + '">' + escapeHtml(host) + '</span>' + officialLink + '</div>' +
+                '</article>';
         }
         return html;
     }
 
-    function buildSection(category) {
+    function buildSection(category, index) {
         var title = escapeHtml(category.name);
         var newBadge = category.is_new ? '<span class="new-badge">NEW</span>' : '';
         var sites = Array.isArray(category.links) ? category.links : [];
         return (
-            '<section class="category-section" data-category="' + title.toLowerCase() + '">' +
+            '<section class="category-section" data-category="' + index + '">' +
                 '<div class="category-header">' +
                     '<div class="category-bar"></div>' +
                     '<h2 class="category-title">' + title + '</h2>' + newBadge +
@@ -106,7 +113,7 @@
     if (mainContent) {
         var sectionsHtml = '';
         for (var ci = 0; ci < categories.length; ci++) {
-            sectionsHtml += buildSection(categories[ci]);
+            sectionsHtml += buildSection(categories[ci], ci);
         }
         mainContent.innerHTML = categories.length ? sectionsHtml :
             '<p class="font-bengali" style="text-align:center;color:var(--text-secondary);padding:3rem 0;">কোনো লিংক এখনো যোগ করা হয়নি।</p>';
@@ -125,36 +132,67 @@
     var searchInput = document.getElementById('searchInput');
     var searchClear = document.getElementById('searchClear');
     var noResults = document.getElementById('noResults');
+    var categoryFilters = document.getElementById('categoryFilters');
+    var resultCount = document.getElementById('resultCount');
+    var activeCategory = 'all';
+    var total = 0;
+    var filterButtons = '';
+    for (var index = 0; index < categories.length; index++) {
+        var category = categories[index];
+        var count = Array.isArray(category.links) ? category.links.length : 0;
+        total += count;
+        filterButtons += buildFilter(String(index), category.name, count);
+    }
+
+    function buildFilter(value, label, count) {
+        return '<button type="button" class="directory-filter" data-filter="' + value + '" aria-pressed="' + (value === 'all') + '">' +
+            escapeHtml(label) + ' <span>' + count + '</span></button>';
+    }
+
+    if (categoryFilters && categories.length) {
+        categoryFilters.innerHTML = buildFilter('all', 'All', total) + filterButtons;
+        var filters = categoryFilters.querySelectorAll('.directory-filter');
+        forEachNode(filters, function (filter) {
+            filter.addEventListener('click', function () {
+                activeCategory = filter.getAttribute('data-filter');
+                forEachNode(filters, function (button) {
+                    button.setAttribute('aria-pressed', String(button === filter));
+                });
+                runSearch();
+            });
+        });
+    }
 
     function normalize(str) {
         return String(str || '').replace(/\s+/g, '').toLowerCase();
     }
 
     function runSearch() {
-        var q = searchInput.value.trim().toLowerCase();
-        toggleClass(searchClear, 'visible', q.length > 0);
-        var anyVisible = false;
-        var nq = normalize(q);
+        var nq = normalize(searchInput ? searchInput.value : '');
+        toggleClass(searchClear, 'visible', nq.length > 0);
+        var visible = 0;
 
         forEachNode(document.querySelectorAll('.category-section'), function (section) {
-            var sectionHasVisible = false;
+            var matchingCategory = activeCategory === 'all' || section.getAttribute('data-category') === activeCategory;
+            var sectionCount = 0;
             forEachNode(section.querySelectorAll('.site-card'), function (card) {
-                var cardName = normalize(card.getAttribute('data-name') || '');
-                var cardUrl = normalize(card.getAttribute('data-url') || '');
-                var show = !q || cardName.indexOf(nq) !== -1 || cardUrl.indexOf(nq) !== -1;
+                var show = matchingCategory && normalize(card.getAttribute('data-search')).indexOf(nq) !== -1;
                 toggleClass(card, 'hidden', !show);
-                if (show) { sectionHasVisible = true; }
+                if (show) { sectionCount++; }
             });
-            toggleClass(section, 'hidden', !sectionHasVisible);
-            if (sectionHasVisible) { anyVisible = true; }
+            section.querySelector('.category-count').textContent = String(sectionCount);
+            toggleClass(section, 'hidden', sectionCount === 0);
+            visible += sectionCount;
         });
 
-        toggleClass(noResults, 'visible', !anyVisible && q.length > 0);
+        if (resultCount) { resultCount.textContent = 'Showing ' + visible + ' of ' + total + ' links'; }
+        toggleClass(noResults, 'visible', visible === 0 && total > 0);
     }
 
     if (searchInput) {
         searchInput.addEventListener('input', runSearch);
     }
+    runSearch();
     if (searchClear && searchInput) {
         searchClear.addEventListener('click', function () {
             searchInput.value = '';

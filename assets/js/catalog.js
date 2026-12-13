@@ -25,7 +25,7 @@ window.KSB_CATEGORIES = [
             {"id": 113, "name": "Tv Portal", "url": "http://198.195.239.50/", "direct_url": "http://198.195.239.50/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 114, "name": "FUN TIME TV", "url": "http://172.20.21.22/live_tv.php?key=1", "direct_url": "http://172.20.21.22/live_tv.php?key=1", "icon": "monitor-play", "badge": "", "is_new": false},
             {"id": 116, "name": "KSB NET TV", "url": "http://tv.ksbnet.net/", "direct_url": "http://tv.ksbnet.net/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "icon": "tv", "badge": "", "is_new": false}
+            {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "official_url": "https://tv.basnetbd.com/", "icon": "tv", "badge": "BAS GO", "is_new": false}
         ]
     },
     {

@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style06c8.css?v=3.0.0">
+    <link rel="stylesheet" href="assets/css/style06c8.css?v=3.1.0">
 
     <!-- 100% Working Light Mode (Purple) CSS -->
     <style>
@@ -151,15 +151,26 @@
         </div>
     </section>
     
-    <section class="search-section">
+    <section class="directory-panel" aria-labelledby="directory-title">
+        <div class="directory-heading">
+            <div>
+                <p>Xtreme'x Communication</p>
+                <h1 id="directory-title">Live TV &amp; FTP</h1>
+            </div>
+            <a class="directory-support" href="tel:+8801864228999"><i class="fas fa-headset" aria-hidden="true"></i> 01864228999</a>
+        </div>
+        <div class="directory-controls">
         <div class="search-wrap">
             <i class="fas fa-search search-icon"></i>
             <label class="sr-only" for="searchInput">Search links, channels and movies</label>
             <input type="search" class="search-input" id="searchInput" placeholder="Search links, channels, movies..." autocomplete="off">
             <button class="search-clear" id="searchClear" aria-label="Clear search"><i class="fas fa-times"></i></button>
         </div>
+        <div class="directory-filters" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+        </div>
     </section>
-    
+
+    <p class="directory-results font-mono" id="resultCount" role="status"></p>
     <main id="main-content"></main>
     
     <div class="no-results font-bengali" id="noResults">
@@ -240,8 +251,8 @@
 
 <!-- Scripts -->
 <script src="assets/js/unpkg.com_lucide@latest.js"></script>
-<script src="assets/js/catalog.js?v=3.0.5"></script>
-<script src="assets/js/app06c8.js?v=3.0.0"></script>
+<script src="assets/js/catalog.js?v=3.1.0"></script>
+<script src="assets/js/app06c8.js?v=3.1.0"></script>
 
 </body>
 </html>
