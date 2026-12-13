@@ -1233,3 +1233,77 @@ body {
 @media (max-width: 340px) {
     .cards-grid { grid-template-columns: 1fr; }
 }
+
+.directory-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    font-size: .78rem;
+}
+.directory-toolbar .font-mono { margin-right: auto; }
+.directory-filter[hidden] { display: none; }
+.directory-support { cursor: pointer; }
+.directory-card-top { padding-right: 42px; }
+.card-protocol {
+    margin-left: auto;
+    text-align: right;
+    color: var(--text-secondary);
+    font-size: .68rem;
+}
+.card-open-icon {
+    position: absolute;
+    top: .95rem;
+    right: .95rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--cyan);
+    background: var(--bg-elevated);
+    font-size: .82rem;
+}
+.directory-contact {
+    position: relative;
+    width: calc(100% - 2rem);
+    max-width: 420px;
+    padding: 3.4rem 1.4rem 1.5rem;
+    color: var(--text-primary);
+    text-align: left;
+}
+.directory-contact > button { position: absolute; top: .6rem; right: .6rem; }
+.directory-contact h2 { margin-bottom: .6rem; }
+.directory-contact p { color: var(--text-secondary); }
+.directory-contact-links { display: grid; gap: .45rem; margin-top: 1rem; }
+.directory-contact-links a {
+    display: block;
+    padding: .65rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+.directory-contact-links a:focus-visible { outline: 2px solid var(--cyan); }
+
+@media (min-width: 1140px) {
+    .directory-controls { flex-direction: row-reverse; align-items: center; justify-content: space-between; }
+    .directory-controls .search-wrap { flex: 0 1 320px; }
+}
+@media (max-width: 540px) {
+    .directory-toolbar { padding-inline: 1rem; }
+    .directory-card-top { padding-right: 0; padding-bottom: 0; flex-wrap: wrap; }
+    .card-protocol { order: 1; flex-basis: 100%; margin: 0; text-align: left; }
+    .directory-card-top .card-copy { margin-left: auto; margin-right: 34px; }
+    .card-open-icon { top: .7rem; right: .7rem; width: 30px; }
+}
+@media (max-width: 410px) {
+    .directory-card-top { gap: .2rem; }
+    .directory-card-top .card-icon { width: 29px; }
+    .directory-card-top .card-copy { width: 29px; }
+}

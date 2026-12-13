@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style06c8.css?v=3.1.0">
+    <link rel="stylesheet" href="assets/css/style06c8.css?v=3.1.1">
 
     <!-- 100% Working Light Mode (Purple) CSS -->
     <style>
@@ -152,21 +152,26 @@
     </section>
     
     <section class="directory-panel" aria-labelledby="directory-title">
+        <div class="directory-toolbar">
+            <span class="font-mono" id="directoryClock"></span>
+            <button type="button" class="directory-filter" id="refreshDirectory"><i class="fas fa-rotate" aria-hidden="true"></i> Refresh directory</button>
+            <button type="button" class="directory-filter" id="directorySound" aria-pressed="false" hidden><i class="fas fa-volume-xmark" aria-hidden="true"></i> Sound</button>
+        </div>
         <div class="directory-heading">
             <div>
                 <p>Xtreme'x Communication</p>
                 <h1 id="directory-title">Live TV &amp; FTP</h1>
             </div>
-            <a class="directory-support" href="tel:+8801864228999"><i class="fas fa-headset" aria-hidden="true"></i> 01864228999</a>
+            <button type="button" class="directory-support" id="directorySupport" aria-haspopup="dialog" aria-controls="supportDialog"><i class="fas fa-headset" aria-hidden="true"></i> Contact support</button>
         </div>
         <div class="directory-controls">
-        <div class="search-wrap">
-            <i class="fas fa-search search-icon"></i>
-            <label class="sr-only" for="searchInput">Search links, channels and movies</label>
-            <input type="search" class="search-input" id="searchInput" placeholder="Search links, channels, movies..." autocomplete="off">
-            <button class="search-clear" id="searchClear" aria-label="Clear search"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="directory-filters" id="categoryFilters" role="group" aria-label="Filter by category"></div>
+            <div class="search-wrap">
+                <i class="fas fa-search search-icon"></i>
+                <label class="sr-only" for="searchInput">Search links, channels and movies</label>
+                <input type="search" class="search-input" id="searchInput" placeholder="Search links, channels, movies..." autocomplete="off">
+                <button class="search-clear" id="searchClear" aria-label="Clear search"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="directory-filters" id="categoryFilters" role="group" aria-label="Filter by category"></div>
         </div>
     </section>
 
@@ -201,6 +206,21 @@
 <button id="fabToggle" aria-label="Call us"><i class="fas fa-phone"></i></button>
 <button id="scrollToTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
 <div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="supportDialog" role="dialog" aria-modal="true" aria-labelledby="supportTitle" aria-hidden="true">
+    <div class="modal-box directory-contact">
+        <button type="button" class="js-popup-close directory-filter" aria-label="Close support"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <h2 id="supportTitle">Xtreme'x Customer Support</h2>
+        <p>House: 50, Chandalvoug, Uttara, Turag, Dhaka-1230.</p>
+        <div class="directory-contact-links">
+            <a href="tel:+8801864228999">01864228999</a>
+            <a href="tel:+8801534333278">01534333278</a>
+            <a href="tel:+8801932093506">01932093506</a>
+            <a href="https://chat.whatsapp.com/IiZSq5by2rbARt3zdAwaES" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>
+            <a href="https://xtremexcom.ispdigital.pro/Account/Login" target="_blank" rel="noopener noreferrer">Customer Portal</a>
+        </div>
+    </div>
+</div>
 
 <!-- Beautiful & Compact Card Style Modal Popup -->
 <div class="modal-overlay dynamic-popup" id="autoCloseModal" data-popup-id="4" data-frequency="session" data-delay="900" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-hidden="true">
@@ -252,7 +272,7 @@
 <!-- Scripts -->
 <script src="assets/js/unpkg.com_lucide@latest.js"></script>
 <script src="assets/js/catalog.js?v=3.1.0"></script>
-<script src="assets/js/app06c8.js?v=3.1.0"></script>
+<script src="assets/js/app06c8.js?v=3.1.1"></script>
 
 </body>
 </html>

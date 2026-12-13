@@ -70,7 +70,10 @@
             var officialUrl = site.official_url ? safeUrl(site.official_url) : '#';
             var officialLink = officialUrl === '#' ? '' :
                 '<a class="card-official" href="' + escapeHtml(officialUrl) + '" target="_blank" rel="noopener noreferrer">Official link</a>';
-            var host = cleanDirectUrl.replace(/^https?:\/\//i, '').split(/[/?#]/)[0];
+            var webLink = /^https?:\/\//i.test(cleanDirectUrl);
+            var host = webLink ? cleanDirectUrl.replace(/^https?:\/\//i, '').split(/[/?#]/)[0] : cleanDirectUrl.split('/').pop();
+            var protocol = webLink ? cleanDirectUrl.split(':')[0].toUpperCase() : 'Download';
+            if (/^(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))(?:\.\d{1,3}){2}(?::\d+)?$/.test(host)) { protocol = 'Private IP'; }
 
             // Note: the copy URL is stored in a data-* attribute (read as plain
             // text via getAttribute) rather than an inline onclick="" handler.
@@ -80,12 +83,13 @@
             // onclick="" can break out of the JS string and execute arbitrary
             // script. Using a data attribute avoids that risk entirely.
             html +=
-                '<article class="site-card" data-search="' + escapeHtml([site.name, cleanUrl, cleanDirectUrl, officialUrl, badgeLabel].join(' ')) + '">' +
+                '<article class="site-card" data-search="' + escapeHtml([site.name, cleanUrl, cleanDirectUrl, site.official_url, badgeLabel, protocol].join(' ')) + '">' +
                     '<div class="directory-card-top">' +
                     '<div class="card-icon"><i data-lucide="' + icon + '" style="width:20px;height:20px;"></i></div>' +
+                    '<span class="card-protocol font-mono">' + protocol + '</span>' +
                     '<button type="button" class="card-copy" title="Copy URL" aria-label="Copy ' + name + ' URL" data-copy-url="' + directUrl + '"><i class="fas fa-copy" aria-hidden="true"></i></button>' +
                     '</div>' +
-                    '<h3 class="card-name"><a class="card-open" href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '</a></h3>' +
+                    '<h3 class="card-name"><a class="card-open" href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '<span class="card-open-icon" title="Open link"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span></a></h3>' +
                     badge +
                     '<div class="directory-card-bottom"><span class="card-host" title="' + directUrl + '">' + escapeHtml(host) + '</span>' + officialLink + '</div>' +
                 '</article>';
@@ -193,6 +197,54 @@
         searchInput.addEventListener('input', runSearch);
     }
     runSearch();
+
+    var refreshDirectory = document.getElementById('refreshDirectory');
+    if (refreshDirectory) {
+        refreshDirectory.addEventListener('click', function () { window.location.reload(); });
+    }
+
+    var directoryClock = document.getElementById('directoryClock');
+    if (directoryClock) {
+        var updateClock = function () {
+            var dhakaTime = new Date(Date.now() + 6 * 60 * 60 * 1000);
+            directoryClock.textContent = dhakaTime.toISOString().slice(11, 19) + ' Dhaka';
+        };
+        updateClock();
+        window.setInterval(updateClock, 1000);
+    }
+
+    var soundButton = document.getElementById('directorySound');
+    var AudioContext = window.AudioContext || window.webkitAudioContext;
+    var directoryAudio;
+    var soundEnabled = false;
+    if (soundButton && AudioContext) {
+        soundButton.hidden = false;
+        soundButton.addEventListener('click', function () {
+            if (!directoryAudio) {
+                try { directoryAudio = new AudioContext(); } catch (error) { return; }
+            }
+            soundEnabled = !soundEnabled;
+            soundButton.setAttribute('aria-pressed', String(soundEnabled));
+            soundButton.querySelector('i').className = soundEnabled ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
+            if (soundEnabled && directoryAudio.resume) { directoryAudio.resume().then(playDirectorySound, function () {}); }
+        });
+    }
+
+    function playDirectorySound() {
+        if (!soundEnabled) { return; }
+        var now = directoryAudio.currentTime;
+        var tone = directoryAudio.createOscillator();
+        var volume = directoryAudio.createGain();
+        tone.frequency.value = 540;
+        volume.gain.setValueAtTime(0.05, now);
+        volume.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        tone.connect(volume);
+        volume.connect(directoryAudio.destination);
+        tone.onended = function () { tone.disconnect(); volume.disconnect(); };
+        tone.start(now);
+        tone.stop(now + 0.11);
+    }
+    if (categoryFilters) { categoryFilters.addEventListener('click', playDirectorySound); }
     if (searchClear && searchInput) {
         searchClear.addEventListener('click', function () {
             searchInput.value = '';
@@ -216,6 +268,7 @@
         e.stopPropagation();
 
         function done() {
+            playDirectorySound();
             btn.classList.add('copied');
             btn.innerHTML = '<i class="fas fa-check"></i>';
             showToast('লিংক কপি হয়েছে !');
@@ -339,6 +392,30 @@
         m.classList.remove('show');
         m.setAttribute('aria-hidden', 'true');
         if (m._previousFocus && m._previousFocus.focus) { m._previousFocus.focus(); }
+    }
+
+    var supportButton = document.getElementById('directorySupport');
+    var supportDialog = document.getElementById('supportDialog');
+    if (supportButton && supportDialog) {
+        var supportClose = supportDialog.querySelector('.js-popup-close');
+        supportButton.addEventListener('click', function () { showModal(supportDialog); });
+        supportClose.addEventListener('click', function () { hideModal(supportDialog); });
+        supportDialog.addEventListener('click', function (event) {
+            if (event.target === supportDialog) { hideModal(supportDialog); }
+        });
+        supportDialog.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' || event.keyCode === 27) { hideModal(supportDialog); }
+            if (event.key !== 'Tab' && event.keyCode !== 9) { return; }
+            var links = supportDialog.querySelectorAll('a');
+            var last = links[links.length - 1];
+            if (event.shiftKey && document.activeElement === supportClose) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                supportClose.focus();
+            }
+        });
     }
 
     function popupStorageKey(popup) {

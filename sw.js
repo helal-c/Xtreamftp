@@ -1,13 +1,13 @@
-var CACHE_NAME = 'xtremex-portal-v3.1.0';
+var CACHE_NAME = 'xtremex-portal-v3.1.1';
 var CORE_ASSETS = [
   './',
   './index.html',
   './design2.html',
   './design3.html',
   './manifest.json',
-  './assets/css/style06c8.css?v=3.1.0',
+  './assets/css/style06c8.css?v=3.1.1',
   './assets/js/catalog.js?v=3.1.0',
-  './assets/js/app06c8.js?v=3.1.0',
+  './assets/js/app06c8.js?v=3.1.1',
   './assets/js/unpkg.com_lucide@latest.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
