@@ -10,7 +10,7 @@
     <meta name="author" content="Xtreme'x Communication">
     <meta name="application-name" content="Xtreme'x Communication">
     <link rel="canonical" href="https://xtremexftp.vercel.app/">
-    <link rel="icon" href="assets/icons/icon-192.png" type="image/png">
+    <link rel="icon" href="assets/icons/xtremex-tab.png" type="image/png" sizes="64x64">
     <meta property="og:site_name" content="Xtreme'x Communication">
     <meta property="og:title" content="Xtreme'x Communication | Smart TV Portal">
     <meta property="og:description" content="Welcome to Xtreme'x Communication. Access Live TV, FTP Servers, and our Online Shop.">
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Rajdhani:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/neon.css?v=4.0.0">
+    <link rel="stylesheet" href="assets/css/line-health.css?v=4.1.0">
 </head>
 <body class="cyber-grid-bg relative min-h-screen">
 
@@ -135,7 +136,7 @@
         <span class="text-slate-600 hidden sm:inline">|</span>
         <div class="hidden md:flex items-center gap-1 text-slate-400">
           <i class="fa-solid fa-server text-neonMagenta text-[11px]"></i>
-          <span id="headerUptime">SOURCE: XTREME’X</span>
+          <span id="headerUptime">UPTIME (24H): —</span>
         </div>
       </div>
 
@@ -151,7 +152,7 @@
         <span class="text-slate-700 hidden sm:inline">|</span>
         <div class="flex items-center gap-1.5 text-cyberCyan">
           <i class="fa-solid fa-bolt"></i>
-          <span>PAGE LATENCY: <strong id="dynamicPing" class="text-white">—</strong></span>
+          <span>MEDIAN HTTP: <strong id="dynamicPing" class="text-white">—</strong></span>
         </div>
         <div class="flex items-center gap-1.5 text-amberGold">
           <i class="fa-regular fa-clock"></i>
@@ -194,10 +195,10 @@
 
             <div class="bg-void/85 border border-toxicLime/30 rounded-xl p-3 text-center relative overflow-hidden group hover:border-toxicLime/60 transition-colors flex flex-col justify-between items-center shadow-lg shadow-toxicLime/5">
               <div class="flex items-center justify-between w-full text-[10px] text-slate-400 tracking-wider uppercase font-rajdhani font-semibold">
-                <span>FTP SHARE</span>
+                <span>SERVER HEALTH</span>
                 <span class="inline-flex items-center gap-1 text-toxicLime font-mono text-[9px] font-bold">
                   <span class="w-1.5 h-1.5 rounded-full bg-toxicLime animate-ping"></span>
-                  CATALOG
+                  LINE
                 </span>
               </div>
 
@@ -229,7 +230,7 @@
               </div>
 
               <span id="systemHealthStatus" class="text-[9px] text-toxicLime font-bold uppercase font-mono tracking-wider">
-                DIRECTORY SHARE
+                AWAITING CHECK
               </span>
             </div>
 
@@ -324,6 +325,10 @@
         <a href="https://xtreamcommunication.vercel.app/" target="_blank" rel="noopener noreferrer">Website</a>
         <a href="classic.html">Classic layout</a>
         <button id="installAppBtn" type="button" hidden>Install App</button>
+      </div>
+      <div class="line-health-controls">
+        <button type="button" id="lineHealthCheck">Check from this connection</button>
+        <span id="lineHealthSource" role="status">XtremeX line probe pending. Run a check to see what this connection can reach.</span>
       </div>
       <section class="marquee-section mt-2" aria-label="Customer announcement">
         <div class="marquee-wrap">
@@ -587,7 +592,8 @@
 </div>
 
 
-<script src="assets/js/catalog.js?v=3.1.0"></script>
-<script src="assets/js/neon.js?v=4.0.0"></script>
+<script src="assets/js/catalog.js?v=4.1.0"></script>
+<script src="assets/js/line-health.js?v=4.1.0"></script>
+<script src="assets/js/neon.js?v=4.1.0"></script>
 </body>
 </html>

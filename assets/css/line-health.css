@@ -1,0 +1,36 @@
+.line-health-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .75rem;
+    margin-top: .55rem;
+    color: #b0bed3;
+    font-size: .78rem;
+}
+#lineHealthCheck {
+    padding: .3rem .55rem;
+    border: 1px solid #236371;
+    border-radius: .4rem;
+    color: #00f5ff;
+    background: #0b1220;
+}
+#lineHealthCheck:disabled { opacity: .55; }
+.line-health-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem .6rem;
+    margin-top: .45rem;
+    color: #a6b4c9;
+    font: .64rem 'JetBrains Mono', monospace;
+}
+.line-health-card [data-health-state] {
+    padding: .1rem .32rem;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+}
+.line-health-card [data-health-state="online"] { color: #65e48f; }
+.line-health-card [data-health-state="offline"] { color: #fb829a; }
+.line-health-card [data-health-state="responded"] { color: #68eef8; }
+.line-health-card [data-health-state="limited"],
+.line-health-card [data-health-state="stale"] { color: #facc67; }

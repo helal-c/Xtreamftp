@@ -5,10 +5,6 @@ window.KSB_CATEGORIES = [
         "icon": "tv",
         "is_new": false,
         "links": [
-            {"id":131,"name":"Toffee Live TV","url":"https://toffeelive.com/en/live","direct_url":"https://toffeelive.com/en/live","icon":"tv","badge":"যমুনা টিভি লাইভ যাচাই ✓","is_new":false},
-            {"id":132,"name":"Bongo TV","url":"https://bongobd.com/tv","direct_url":"https://bongobd.com/tv","icon":"tv","badge":"চ্যানেল তালিকা ✓ · সাবস্ক্রিপশন","is_new":false},
-            {"id":129,"name":"JagoBD","url":"https://www.jagobd.com/","direct_url":"https://www.jagobd.com/","icon":"tv","badge":"ATN News লাইভ যাচাই ✓","is_new":false},
-            {"id":130,"name":"Rangdhonu Live","url":"https://www.rangdhonu.live/","direct_url":"https://www.rangdhonu.live/","icon":"tv","badge":"BTV লাইভ যাচাই ✓","is_new":false},
             {"id": 101, "name": "BdCinema", "url": "http://10.253.253.244/", "direct_url": "http://10.253.253.244/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 120, "name": "Magic Live TV", "url": "http://172.31.235.10/", "direct_url": "http://172.31.235.10/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 121, "name": "Mega-TV", "url": "http://172.16.200.206/", "direct_url": "http://172.16.200.206/", "icon": "tv", "badge": "", "is_new": false},
@@ -25,7 +21,11 @@ window.KSB_CATEGORIES = [
             {"id": 113, "name": "Tv Portal", "url": "http://198.195.239.50/", "direct_url": "http://198.195.239.50/", "icon": "tv", "badge": "", "is_new": false},
             {"id": 114, "name": "FUN TIME TV", "url": "http://172.20.21.22/live_tv.php?key=1", "direct_url": "http://172.20.21.22/live_tv.php?key=1", "icon": "monitor-play", "badge": "", "is_new": false},
             {"id": 116, "name": "KSB NET TV", "url": "http://tv.ksbnet.net/", "direct_url": "http://tv.ksbnet.net/", "icon": "tv", "badge": "", "is_new": false},
-            {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "official_url": "https://tv.basnetbd.com/", "icon": "tv", "badge": "BAS GO", "is_new": false}
+            {"id": 117, "name": "BAS NET TV", "url": "http://10.99.99.99/", "direct_url": "http://10.99.99.99/", "official_url": "https://tv.basnetbd.com/", "icon": "tv", "badge": "BAS GO", "is_new": false},
+            {"id":131,"name":"Toffee Live TV","url":"https://toffeelive.com/en/live","direct_url":"https://toffeelive.com/en/live","icon":"tv","badge":"যমুনা টিভি লাইভ যাচাই ✓","is_new":false},
+            {"id":132,"name":"Bongo TV","url":"https://bongobd.com/tv","direct_url":"https://bongobd.com/tv","icon":"tv","badge":"চ্যানেল তালিকা ✓ · সাবস্ক্রিপশন","is_new":false},
+            {"id":129,"name":"JagoBD","url":"https://www.jagobd.com/","direct_url":"https://www.jagobd.com/","icon":"tv","badge":"ATN News লাইভ যাচাই ✓","is_new":false},
+            {"id":130,"name":"Rangdhonu Live","url":"https://www.rangdhonu.live/","direct_url":"https://www.rangdhonu.live/","icon":"tv","badge":"BTV লাইভ যাচাই ✓","is_new":false}
         ]
     },
     {
@@ -33,12 +33,6 @@ window.KSB_CATEGORIES = [
         "icon": "film",
         "is_new": false,
         "links": [
-            {"id":255,"name":"XeonBD Software Mirror","url":"https://mirror.xeonbd.com/","direct_url":"https://mirror.xeonbd.com/","icon":"server","badge":"ফাইল তালিকা যাচাই ✓","is_new":false},
-            {"id":256,"name":"MojaLoss","url":"https://www.mojaloss.stream/","direct_url":"https://www.mojaloss.stream/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
-            {"id":257,"name":"BanglaFlix","url":"https://banglaflix.com.bd/","direct_url":"https://banglaflix.com.bd/","icon":"server","badge":"ক্যাটালগ যাচাই ✓ · প্রিমিয়াম আছে","is_new":false},
-            {"id":250,"name":"FTPBD Movies","url":"https://www.ftpbd.net/","direct_url":"https://www.ftpbd.net/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
-            {"id":251,"name":"CTGMovies","url":"https://ctgmovies.com/","direct_url":"https://ctgmovies.com/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
-            {"id":252,"name":"Plus Net FS","url":"https://fs.plus.net.bd/","direct_url":"https://fs.plus.net.bd/","icon":"server","badge":"ফাইল তালিকা যাচাই ✓","is_new":false},
             {"id":253,"name":"FTPBD Index","url":"https://server3.ftpbd.net/","direct_url":"https://server3.ftpbd.net/","icon":"server","badge":"ইনডেক্স যাচাই ✓","is_new":false},
             {"id":254,"name":"CTG Hut (MediaLoop)","url":"https://ctghut.com/","direct_url":"https://ctghut.com/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
             {"id": 201, "name": "ICC FTP", "url": "http://10.16.100.244/dashboard.php?session=1&category=0", "direct_url": "http://10.16.100.244/dashboard.php?session=1&category=0", "icon": "server", "badge": "", "is_new": false},
@@ -77,7 +71,13 @@ window.KSB_CATEGORIES = [
             {"id": 234, "name": "FTP ZONE", "url": "http://103.225.94.27/mediaserver/", "direct_url": "http://103.225.94.27/mediaserver/", "icon": "server", "badge": "", "is_new": false},
             {"id": 235, "name": "Murgi live", "url": "http://murgi.live", "direct_url": "http://murgi.live", "icon": "play-circle", "badge": "", "is_new": false},
             {"id": 236, "name": "NowHD TIME", "url": "https://nowhdtime.com.bd/", "direct_url": "https://nowhdtime.com.bd/", "icon": "film", "badge": "", "is_new": false},
-            {"id": 237, "name": "Relax Time", "url": "http://10.100.100.10/", "direct_url": "http://10.100.100.10/", "icon": "monitor-play", "badge": "", "is_new": false}
+            {"id": 237, "name": "Relax Time", "url": "http://10.100.100.10/", "direct_url": "http://10.100.100.10/", "icon": "monitor-play", "badge": "", "is_new": false},
+            {"id":255,"name":"XeonBD Software Mirror","url":"https://mirror.xeonbd.com/","direct_url":"https://mirror.xeonbd.com/","icon":"server","badge":"ফাইল তালিকা যাচাই ✓","is_new":false},
+            {"id":256,"name":"MojaLoss","url":"https://www.mojaloss.stream/","direct_url":"https://www.mojaloss.stream/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
+            {"id":257,"name":"BanglaFlix","url":"https://banglaflix.com.bd/","direct_url":"https://banglaflix.com.bd/","icon":"server","badge":"ক্যাটালগ যাচাই ✓ · প্রিমিয়াম আছে","is_new":false},
+            {"id":250,"name":"FTPBD Movies","url":"https://www.ftpbd.net/","direct_url":"https://www.ftpbd.net/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
+            {"id":251,"name":"CTGMovies","url":"https://ctgmovies.com/","direct_url":"https://ctgmovies.com/","icon":"server","badge":"ক্যাটালগ যাচাই ✓","is_new":false},
+            {"id":252,"name":"Plus Net FS","url":"https://fs.plus.net.bd/","direct_url":"https://fs.plus.net.bd/","icon":"server","badge":"ফাইল তালিকা যাচাই ✓","is_new":false}
         ]
     },
     {

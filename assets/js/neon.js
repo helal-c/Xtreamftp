@@ -11,7 +11,7 @@
       color: palette[offset % palette.length],
       initials: link.id === 117 ? 'BST' : getInitials(link.name)
     })));
-    ALL_NODES.push({ name: 'XtremeX Speed Test', url: 'http://172.19.178.178/speedtest/index.html', category: 'tools', typeLabel: 'NETWORK TOOL', icon: 'fa-gauge-high', color: '#00f5ff', initials: 'XST' });
+    ALL_NODES.push({ id: 'speedtest', name: 'XtremeX Speed Test', url: 'http://172.19.178.178/speedtest/index.html', category: 'tools', typeLabel: 'NETWORK TOOL', icon: 'fa-gauge-high', color: '#00f5ff', initials: 'XST' });
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -141,6 +141,7 @@
             class="tilt-card cyber-glass rounded-2xl p-4 sm:p-5 flex flex-col justify-between group cursor-pointer relative overflow-hidden"
             data-url="${url}"
             data-name="${name}"
+            data-health-id="${escapeHtml(item.id)}"
             style="--accent: ${item.color};"
           >
             <!-- HUD decorative corners -->
@@ -221,15 +222,17 @@
 
               <div class="flex items-center gap-1 text-toxicLime text-[10px] font-semibold shrink-0">
                 <i class="fa-solid fa-circle text-[6px] animate-pulse"></i>
-                ${official ? `<a class="text-cyberCyan" href="${official}" target="_blank" rel="noopener noreferrer">Official link</a>` : '<span>LISTED</span>'}
+                ${official ? `<a class="text-cyberCyan" href="${official}" target="_blank" rel="noopener noreferrer">Official link</a>` : ''}
               </div>
             </div>
+            <div class="line-health-card"><span data-health-state="unknown">Unchecked</span><span data-health-latency>— ms</span><span data-health-uptime>— uptime</span></div>
 
           </div>
         `;
       }).join('');
 
       if (!reducedMotion && window.matchMedia('(hover: hover)').matches) attach3DTiltPhysics();
+      window.XtremeLineHealth.paintCards();
     }
 
     /* ==========================================================
@@ -368,11 +371,6 @@
     }
     setInterval(updateClock, 1000);
     updateClock();
-
-    const navigation = performance.getEntriesByType?.('navigation')[0];
-    if (navigation?.requestStart > 0 && navigation.responseStart >= navigation.requestStart) {
-      document.getElementById('dynamicPing').textContent = Math.round(navigation.responseStart - navigation.requestStart) + ' ms';
-    }
 
     (function initCanvas() {
       const canvas = document.getElementById('neuralCanvas');
@@ -636,10 +634,8 @@
     document.getElementById('catalogTotal').textContent = ALL_NODES.length;
     document.getElementById('statTotalNodes').textContent = ALL_NODES.length;
     document.getElementById('statActivePeers').textContent = counters.tv + counters.bdix;
-    const ftpShare = Math.round(counters.ftp * 100 / ALL_NODES.length);
-    document.getElementById('systemHealthText').textContent = ftpShare + '%';
-    document.getElementById('systemHealthPath').setAttribute('stroke-dashoffset', 100 - ftpShare);
     setCategory('all');
+    window.XtremeLineHealth.init(ALL_NODES);
     startCyberBootSequence();
 
     const installButton = document.getElementById('installAppBtn');
