@@ -1,13 +1,16 @@
-var CACHE_NAME = 'xtremex-portal-v3.1.2';
+var CACHE_NAME = 'xtremex-portal-v4.0.0';
 var CORE_ASSETS = [
   './',
   './index.html',
+  './classic.html',
   './design2.html',
   './design3.html',
   './manifest.json',
   './assets/css/style06c8.css?v=3.1.2',
+  './assets/css/neon.css?v=4.0.0',
   './assets/js/catalog.js?v=3.1.0',
   './assets/js/app06c8.js?v=3.1.1',
+  './assets/js/neon.js?v=4.0.0',
   './assets/js/unpkg.com_lucide@latest.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
@@ -46,8 +49,10 @@ self.addEventListener('fetch', function (event) {
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).then(function (response) {
-        var copy = response.clone();
-        caches.open(CACHE_NAME).then(function (cache) { cache.put('./index.html', copy); });
+        if (response.ok) {
+          var copy = response.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(request, copy); });
+        }
         return response;
       }).catch(function () {
         return caches.match(request).then(function (cached) {
