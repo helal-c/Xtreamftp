@@ -25,15 +25,31 @@
   let category='all', query='', limit=24, matches=[], toastTimer, searchTimer;
   const titles={all:'All services',ftp:'FTP & Movies',tv:'Live TV',bdix:'BDIX TV',apps:'Apps & Downloads',tools:'Network tools'};
   const grid=$('cardsGrid');
+  // Stable poster assignments keep the same artwork across searches and page reloads.
+  // Artwork is category-themed, not a claim about the specific content on a server.
+  const posterCounts={ftp:18,tv:9,bdix:9,apps:9,tools:9};
+  const posterGroups={ftp:'movie',tv:'tv',bdix:'tv',apps:'tech',tools:'tech'};
+  const posterOffsets={ftp:0,tv:0,bdix:4,apps:0,tools:5};
+  const posterIndex=new Map(), groupPositions={};
+  for(const node of nodes){
+    const i=groupPositions[node.category]||0;
+    posterIndex.set(String(node.id),(i+posterOffsets[node.category])%posterCounts[node.category]+1);
+    groupPositions[node.category]=i+1;
+  }
+  function posterFor(n){
+    return 'assets/posters/v6/'+posterGroups[n.category]+'-'+String(posterIndex.get(String(n.id))).padStart(2,'0')+'.webp';
+  }
   function card(n){
     const name=escaped(n.name), url=escaped(safeUrl(n.direct_url||n.url)), official=n.official_url?escaped(safeUrl(n.official_url)):'';
     const protocolLabel=protocol(n.url);
+    const poster=posterFor(n);
     return '<article class="server-card" data-health-id="'+escaped(n.id)+'" data-url="'+escaped(n.url)+'" data-group="'+n.category+'">'+
-      '<div class="card-top"><div class="service-icon" aria-hidden="true"><span class="service-initials">'+escaped(n.id===117?'BST':initials(n.name))+'</span><span class="service-symbol"></span></div><span class="card-protocol">'+protocolLabel+'</span></div>'+
-      '<div class="card-details"><h3>'+name+'</h3><p class="card-type">'+escaped(n.typeLabel)+'</p><span class="host" title="'+url+'">'+escaped(host(n.url))+'</span>'+
+      '<img class="card-poster" alt="" src="'+poster+'" width="480" height="320" loading="lazy" decoding="async">'+
+      '<div class="card-top"><span class="card-type">'+escaped(n.typeLabel)+'</span><span class="card-protocol">'+protocolLabel+'</span></div>'+
+      '<div class="card-details"><h3>'+name+'</h3><span class="host" title="'+url+'">'+escaped(host(n.url))+'</span>'+
       (n.badge?'<p class="entry-badge">'+escaped(n.badge)+'</p>':'')+(official?'<a class="official" href="'+official+'">Official website ↗</a>':'')+'</div>'+
-      '<div class="line-health-card"><span data-health-state="unknown">Unverified</span><span data-health-latency>— ms</span><span data-health-uptime>— uptime</span></div>'+
-      '<div class="card-actions"><a class="open-link" href="'+url+'" aria-label="'+(n.category==='apps'?'Get ':'Open ')+name+'">'+(n.category==='apps'?'Get app':'Open server')+' <span aria-hidden="true">↗</span></a><button type="button" class="copy" data-copy="'+url+'" aria-label="Copy '+name+' link"><span class="copy-symbol" aria-hidden="true"></span><span>Copy</span></button></div></article>';
+      '<div class="card-bottom"><div class="line-health-card"><span data-health-state="unknown">Unverified</span><span data-health-latency>— ms</span><span data-health-uptime>— uptime</span></div>'+
+      '<div class="card-actions"><a class="open-link" href="'+url+'" aria-label="'+(n.category==='apps'?'Get ':'Open ')+name+'">'+(n.category==='apps'?'Get app':'Open server')+' <span aria-hidden="true">↗</span></a><button type="button" class="copy" data-copy="'+url+'" aria-label="Copy '+name+' link"><span class="copy-symbol" aria-hidden="true"></span></button></div></div></article>';
   }
   function summary(){
     $('resultsLabel').textContent='Showing '+Math.min(limit,matches.length)+' of '+matches.length+' services';
