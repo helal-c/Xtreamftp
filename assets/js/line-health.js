@@ -39,6 +39,13 @@
         });
     }
 
+    let pendingPaint = false;
+    function schedulePaint() {
+        if (pendingPaint) return;
+        pendingPaint = true;
+        requestAnimationFrame(() => { pendingPaint = false; paintCards(); });
+    }
+
     function paintSummary(source) {
         const entries = Array.from(snapshot.values());
         const answered = entries.filter(entry => entry.state === 'online' || entry.state === 'offline' || entry.state === 'limited');
@@ -54,7 +61,7 @@
         display('dynamicPing', delays.length ? Math.round(median) + ' ms' : '—');
         display('systemHealthText', score === null ? '—' : score + '%');
         display('systemHealthStatus', answered.length ? online + ' / ' + answered.length + ' ONLINE' : reachable + ' RESPONDED');
-        document.getElementById('systemHealthPath').setAttribute('stroke-dashoffset', score === null ? '100' : String(100 - score));
+        document.getElementById('systemHealthPath')?.setAttribute('stroke-dashoffset', score === null ? '100' : String(100 - score));
         display('lineHealthSource', source);
         paintCards();
     }
@@ -109,9 +116,9 @@
     }
 
     async function checkFromBrowser() {
-        const endpoints = nodes.filter(node => /^https?:\/\//i.test(node.url));
+        const endpoints = nodes.filter(node => /^https:\/\//i.test(node.url) && node.category !== 'apps');
         snapshot = new Map(nodes.map(node => [String(node.id), {
-            state: /^https?:\/\//i.test(node.url) ? 'checking' : 'download'
+            state: node.category === 'apps' ? 'download' : /^https:\/\//i.test(node.url) ? 'checking' : 'unknown'
         }]));
         paintCards();
         display('lineHealthSource', 'Checking from this browser. Some BDIX links may require local-network access.');
@@ -127,11 +134,11 @@
                 const group = queue[cursor++];
                 const result = await measureLink(group[0]);
                 group.forEach(node => snapshot.set(String(node.id), result));
-                paintCards();
+                schedulePaint();
             }
         }
-        await Promise.all(Array.from({ length: Math.min(8, queue.length) }, worker));
-        paintSummary('This connection · Responded means a server answered. Unverified means the browser could not confirm it. Uptime needs the XtremeX line probe.');
+        await Promise.all(Array.from({ length: Math.min(4, queue.length) }, worker));
+        paintSummary('This connection · Responded means a server answered. HTTP/local servers require the XtremeX line probe or direct opening. Uptime requires probe history.');
     }
 
     function init(catalogNodes) {
@@ -159,3 +166,4 @@
 
     window.XtremeLineHealth = { init, paintCards };
 })();
+
