@@ -1,5 +1,5 @@
-const CACHE_NAME = 'xtremex-portal-v6.0.2';
-const CORE = ['./index.html','./assets/css/premium.css?v=6.0.0','./assets/js/catalog.js?v=4.1.0','./assets/js/line-health.js?v=5.0.0','./assets/js/premium.js?v=6.0.1','./manifest.json','./assets/icons/icon-192.png','./assets/icons/xtremex-tab.png'];
+const CACHE_NAME = 'xtremex-portal-v6.0.3';
+const CORE = ['./index.html','./assets/css/premium.css?v=6.0.0','./assets/js/catalog.js?v=6.0.3','./assets/js/line-health.js?v=5.0.0','./assets/js/premium.js?v=6.0.1','./manifest.json','./assets/icons/icon-192.png','./assets/icons/xtremex-tab.png'];
 self.addEventListener('install', event => event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await Promise.allSettled(CORE.map(url=>cache.add(url)));

@@ -114,7 +114,7 @@ window.KSB_CATEGORIES = [
         "icon": "download",
         "is_new": false,
         "links": [
-            {"id": 400, "name": "Xtreme'x App", "url": "https://play.google.com/store/apps/details?id=com.softifybd.xtremex", "direct_url": "https://play.google.com/store/apps/details?id=com.softifybd.xtremex", "icon": "smartphone", "badge": "Play Store", "is_new": true},
+            {"id":400,"name":"Customer App","url":"downloads/Customer-App-v1.7.14.apk","direct_url":"downloads/Customer-App-v1.7.14.apk","icon":"smartphone","badge":"Android APK · v1.7.14","is_new":true},
             {"id": 401, "name": "Xtream APK", "url": "apks/XtreamFtp.apk", "direct_url": "apks/XtreamFtp.apk", "icon": "smartphone", "badge": "Direct Download", "is_new": false},
             {"id": 402, "name": "Speed test", "url": "http://172.19.178.178/speedtest/index.html", "direct_url": "http://172.19.178.178/speedtest/index.html", "icon": "activity", "badge": "", "is_new": false},
             {"id": 403, "name": "Falcon Cast TV", "url": "https://raw.githubusercontent.com/falconcasthoster/letestrelease/refs/heads/main/Falcon_(V4.2).apk", "direct_url": "https://raw.githubusercontent.com/falconcasthoster/letestrelease/refs/heads/main/Falcon_(V4.2).apk", "icon": "download", "badge": "", "is_new": false},

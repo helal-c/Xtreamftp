@@ -48,6 +48,25 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/downloads/Customer-App-v1.7.14.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"XtremeX-Customer-App-v1.7.14.apk\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
-  ]
+  ],
+  "buildCommand": "mkdir -p downloads && cat .customer-apk-parts/part-01 .customer-apk-parts/part-02 > downloads/Customer-App-v1.7.14.apk && echo 'cbed229aec1f111d608ab62526adf08c2dacce5c4d068c0aaaa4c4ad499fb766  downloads/Customer-App-v1.7.14.apk' | sha256sum -c - && rm -r .customer-apk-parts",
+  "outputDirectory": "."
 }
