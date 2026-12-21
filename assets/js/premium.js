@@ -47,9 +47,9 @@
       '<img class="card-poster" alt="" src="'+poster+'" width="480" height="320" loading="lazy" decoding="async">'+
       '<div class="card-top"><span class="card-type">'+escaped(n.typeLabel)+'</span><span class="card-protocol">'+protocolLabel+'</span></div>'+
       '<div class="card-details"><h3>'+name+'</h3><span class="host" title="'+url+'">'+escaped(host(n.url))+'</span>'+
-      (n.badge?'<p class="entry-badge">'+escaped(n.badge)+'</p>':'')+(official?'<a class="official" href="'+official+'">Official website ↗</a>':'')+'</div>'+
+      (n.badge?'<p class="entry-badge">'+escaped(n.badge)+'</p>':'')+(official?'<a class="official" href="'+official+'" target="_blank" rel="noopener noreferrer">Official website ↗</a>':'')+'</div>'+
       '<div class="card-bottom"><div class="line-health-card"><span data-health-state="unknown">Unverified</span><span data-health-latency>— ms</span><span data-health-uptime>— uptime</span></div>'+
-      '<div class="card-actions"><a class="open-link" href="'+url+'" aria-label="'+(n.category==='apps'?'Get ':'Open ')+name+'">'+(n.category==='apps'?'Get app':'Open server')+' <span aria-hidden="true">↗</span></a><button type="button" class="copy" data-copy="'+url+'" aria-label="Copy '+name+' link"><span class="copy-symbol" aria-hidden="true"></span></button></div></div></article>';
+      '<div class="card-actions"><a class="open-link" href="'+url+'" target="_blank" rel="noopener noreferrer" aria-label="'+(n.category==='apps'?'Get ':'Open ')+name+'">'+(n.category==='apps'?'Get app':'Open server')+' <span aria-hidden="true">↗</span></a><button type="button" class="copy" data-copy="'+url+'" aria-label="Copy '+name+' link"><span class="copy-symbol" aria-hidden="true"></span></button></div></div></article>';
   }
   function summary(){
     $('resultsLabel').textContent='Showing '+Math.min(limit,matches.length)+' of '+matches.length+' services';
