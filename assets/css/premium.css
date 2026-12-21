@@ -11,3 +11,73 @@
 @media(max-width:800px){.wrap{width:calc(100% - 30px)}.hero{grid-template-columns:1fr;margin-top:16px;gap:20px;padding:22px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{align-items:flex-start;flex-direction:column;gap:12px;padding:12px 0}.nav{width:100%;gap:10px 18px;font-size:13px}.nav .support-button{padding:8px 10px}.directory-toolbar{align-items:stretch;flex-direction:column;gap:9px}.search{width:100%}.notice{margin-bottom:20px}.shop-promo{padding:16px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
 @media(max-width:480px){.wrap{width:calc(100% - 24px)}.hero h1{font-size:34px;letter-spacing:-1px}.hero{padding:17px;border-radius:17px}.overview{padding:12px}.metric{padding:8px}.metric strong{font-size:22px}.notice{align-items:flex-start;padding:10px}.notice>a{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.server-card{padding:11px;gap:8px;border-radius:12px}.server-card h3{font-size:14px}.initials{width:34px;height:34px;font-size:11px}.card-protocol{font-size:9px;padding:2px 4px}.card-bottom{align-items:flex-start;flex-direction:column;gap:8px}.card-actions{width:100%}.open-link,.copy{min-height:38px}.open-link{flex:1;justify-content:center}.line-health-card{font-size:10px;gap:3px 5px}.shop-promo{flex-direction:column;align-items:flex-start}.shop-promo img{width:100%;max-width:100%}.footer-grid{gap:16px}.tabs button{min-height:44px}.nav{gap:10px 12px}}
 @media(max-width:340px){.cards{grid-template-columns:1fr}}
+
+/* V5.1 — original XtremeX logo and service cards */
+.xtreme-logo {
+  position:relative; display:grid; place-items:center; width:46px; height:46px; flex:none;
+  border-radius:13px; background:linear-gradient(145deg,#163b8d 3%,#3069da 65%,#3b86eb);
+  box-shadow:0 3px 9px #2253b525,inset 0 0 0 1px #ffffff22; overflow:hidden;
+}
+.xtreme-logo::after{content:"";position:absolute;width:34px;height:34px;border:1px solid #ffffff25;border-radius:9px;transform:rotate(45deg);left:26px;top:-17px}
+.xtreme-logo-mark{width:29px;height:29px;position:relative;display:block}
+.xtreme-logo-mark::before,.xtreme-logo-mark::after{content:"";position:absolute;top:11px;left:-1px;width:31px;height:7px;border-radius:2px;transform:rotate(48deg);background:#fff}
+.xtreme-logo-mark::after{transform:rotate(-48deg);background:linear-gradient(90deg,#fff 0%,#fff 52%,#b9ebff 52%,#b9ebff 100%)}
+.brand strong{letter-spacing:-1.3px;font-weight:830}
+.hero{padding-block:24px;gap:24px}
+.hero h1{font-size:clamp(31px,3.7vw,45px)}
+.overview{padding:14px}.metric{padding:7px 10px}.overview-title{margin-bottom:9px}.check-line{margin-top:9px}
+.notice{margin-bottom:22px}
+.cards{gap:15px}
+.server-card{
+  --card-accent:#2860cf;--card-ink:#224d9e;--card-soft:#edf4ff;--card-tint:#f6f9ff;
+  gap:12px;padding:15px;min-width:0;border:1px solid #dce5ef;border-radius:16px;
+  background:linear-gradient(180deg,var(--card-tint) 0,#fff 82px);box-shadow:0 3px 10px #18395b08;
+  overflow:hidden;isolation:isolate;contain-intrinsic-size:auto 203px
+}
+.server-card[data-group=tv]{--card-accent:#8655c6;--card-ink:#6943a0;--card-soft:#f1eafa;--card-tint:#faf7ff}
+.server-card[data-group=bdix]{--card-accent:#198e83;--card-ink:#116b63;--card-soft:#e6f7f4;--card-tint:#f4fbfa}
+.server-card[data-group=apps]{--card-accent:#c17b29;--card-ink:#945414;--card-soft:#fff1df;--card-tint:#fffaf4}
+.server-card[data-group=tools]{--card-accent:#3181b9;--card-ink:#24618c;--card-soft:#e8f3fb;--card-tint:#f5faff}
+.server-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--card-accent),var(--card-soft));pointer-events:none}
+.server-card:hover{border-color:color-mix(in srgb,var(--card-accent) 47%,#dce5ef);box-shadow:0 5px 17px #243f6a13}
+.card-top{align-items:flex-start}
+.service-icon{position:relative;display:grid;place-items:center;width:52px;height:52px;border:1px solid color-mix(in srgb,var(--card-accent) 22%,white);border-radius:13px;background:linear-gradient(145deg,#fff,var(--card-soft));color:var(--card-ink);flex:none}
+.service-initials{font-size:14px;letter-spacing:.4px;font-weight:850;line-height:1}
+.service-symbol{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border:2px solid #fff;border-radius:6px;background:var(--card-accent);box-shadow:0 2px 3px #24436620}
+.service-symbol::before,.service-symbol::after{content:"";position:absolute}
+.service-symbol::before{width:11px;height:8px;border:1.5px solid white;border-radius:2px;left:2px;top:3px}
+.service-symbol::after{width:6px;height:1.5px;left:5px;bottom:2px;background:white;border-radius:1px}
+.server-card[data-group=ftp] .service-symbol::before{height:9px;border-left-style:dashed;border-right-style:dashed;top:3px}
+.server-card[data-group=ftp] .service-symbol::after{width:0;height:0;border-top:2.5px solid transparent;border-bottom:2.5px solid transparent;border-left:4px solid white;background:none;left:7px;top:5px}
+.server-card[data-group=apps] .service-symbol::before{width:3px;height:3px;top:3px;left:3px;border:0;border-radius:1px;background:white;box-shadow:6px 0 white,0 6px white,6px 6px white}
+.server-card[data-group=apps] .service-symbol::after{display:none}
+.server-card[data-group=tools] .service-symbol::before{border-radius:9px 9px 2px 2px;height:7px}
+.server-card[data-group=tools] .service-symbol::after{width:6px;height:1.5px;left:6px;top:7px;transform:rotate(-40deg);transform-origin:left}
+.card-protocol{font-size:10px;font-weight:750;letter-spacing:.15px;border:1px solid color-mix(in srgb,var(--card-accent) 18%,white);border-radius:6px;background:white;color:var(--card-ink);padding:4px 7px}
+.card-details{min-width:0;flex:1}
+.server-card h3{font-size:16px;font-weight:760;line-height:1.35;color:#1c2b41;letter-spacing:-.25px}
+.card-type{font-size:11px;font-weight:650;color:var(--card-ink);margin-top:3px}
+.host{margin-top:6px;color:#65748a;font-size:11px}
+.entry-badge{margin-top:4px;font-size:10px;line-height:1.4;color:#57677b}
+.official{display:inline-block;margin-top:5px}
+.line-health-card{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;margin-top:auto;background:#f7f9fc;border:1px solid #e9eef5;border-radius:8px;padding:6px 8px;font-size:10px;min-height:31px}
+.line-health-card [data-health-state]{display:inline-flex;align-items:center;gap:4px;padding:2px 0;background:none;color:#65748a;white-space:nowrap;font-size:10px}
+.line-health-card [data-health-state]::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;flex:none}
+.line-health-card [data-health-state=online]{background:none;color:#168044}
+.line-health-card [data-health-state=offline]{background:none;color:#b12f43}
+.line-health-card [data-health-state=responded]{background:none;color:#2860b1}
+.line-health-card [data-health-state=limited],.line-health-card [data-health-state=stale]{background:none;color:#956619}
+.line-health-card [data-health-latency],.line-health-card [data-health-uptime]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card-actions{width:100%;gap:7px}
+.open-link{flex:1;justify-content:center;color:white;background:var(--card-accent);border-color:transparent;border-radius:9px;min-height:38px;font-weight:750;letter-spacing:.1px;font-size:12px;padding:8px 7px}
+.open-link:hover{background:var(--card-ink);color:white}
+.open-link::after{border-radius:16px}
+.copy{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;min-height:38px;border-radius:9px}
+.copy-symbol{position:relative;display:inline-block;width:13px;height:13px;flex:none}
+.copy-symbol::before,.copy-symbol::after{content:"";position:absolute;width:7px;height:9px;border:1px solid currentColor;border-radius:2px;background:white}
+.copy-symbol::before{left:0;top:0}.copy-symbol::after{right:0;bottom:0}
+@media(max-width:800px){.hero{padding:18px;gap:15px}.hero h1{font-size:35px}.cards{gap:10px}.server-card{padding:13px;gap:10px}}
+@media(max-width:480px){.xtreme-logo{width:42px;height:42px}.hero{padding:16px}.hero h1{font-size:32px}.cards{gap:8px}.server-card{padding:11px;gap:9px;border-radius:13px;contain-intrinsic-size:auto 204px}.service-icon{width:43px;height:43px;border-radius:11px}.service-initials{font-size:12px}.service-symbol{width:19px;height:19px}.server-card h3{font-size:14px}.card-protocol{font-size:9px;padding:3px 5px}.line-health-card{padding:5px 6px;gap:3px 5px}.open-link,.copy{min-height:44px}.open-link{font-size:11px}.copy{padding:7px}.copy span:last-child{display:none}.copy-symbol{width:14px;height:14px}.card-actions{gap:5px}}
+.open-link{background:var(--card-ink)}
+.open-link:hover{background:color-mix(in srgb,var(--card-ink) 85%,black)}
+@media(max-width:480px){.copy{min-width:44px}}

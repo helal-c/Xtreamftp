@@ -27,7 +27,13 @@
   const grid=$('cardsGrid');
   function card(n){
     const name=escaped(n.name), url=escaped(safeUrl(n.direct_url||n.url)), official=n.official_url?escaped(safeUrl(n.official_url)):'';
-    return '<article class="server-card" data-health-id="'+escaped(n.id)+'" data-url="'+escaped(n.url)+'" data-group="'+n.category+'"><div class="card-top"><span class="initials" aria-hidden="true">'+escaped(n.id===117?'BST':initials(n.name))+'</span><span class="card-protocol">'+protocol(n.url)+'</span></div><div><h3>'+name+'</h3><p class="card-type">'+escaped(n.typeLabel)+'</p><span class="host" title="'+url+'">'+escaped(host(n.url))+'</span>'+(n.badge?'<p class="entry-badge">'+escaped(n.badge)+'</p>':'')+(official?'<a class="official" href="'+official+'">Official website ↗</a>':'')+'</div><div class="line-health-card"><span data-health-state="unknown">Unverified</span><span data-health-latency>— ms</span><span data-health-uptime>— uptime</span></div><div class="card-bottom"><div class="card-actions"><a class="open-link" href="'+url+'" aria-label="'+(n.category==='apps'?'Get ':'Open ')+name+'">'+(n.category==='apps'?'Get app':'Open')+' <span aria-hidden="true">↗</span></a><button type="button" class="copy" data-copy="'+url+'" aria-label="Copy '+name+' link">Copy</button></div></div></article>';
+    const protocolLabel=protocol(n.url);
+    return '<article class="server-card" data-health-id="'+escaped(n.id)+'" data-url="'+escaped(n.url)+'" data-group="'+n.category+'">'+
+      '<div class="card-top"><div class="service-icon" aria-hidden="true"><span class="service-initials">'+escaped(n.id===117?'BST':initials(n.name))+'</span><span class="service-symbol"></span></div><span class="card-protocol">'+protocolLabel+'</span></div>'+
+      '<div class="card-details"><h3>'+name+'</h3><p class="card-type">'+escaped(n.typeLabel)+'</p><span class="host" title="'+url+'">'+escaped(host(n.url))+'</span>'+
+      (n.badge?'<p class="entry-badge">'+escaped(n.badge)+'</p>':'')+(official?'<a class="official" href="'+official+'">Official website ↗</a>':'')+'</div>'+
+      '<div class="line-health-card"><span data-health-state="unknown">Unverified</span><span data-health-latency>— ms</span><span data-health-uptime>— uptime</span></div>'+
+      '<div class="card-actions"><a class="open-link" href="'+url+'" aria-label="'+(n.category==='apps'?'Get ':'Open ')+name+'">'+(n.category==='apps'?'Get app':'Open server')+' <span aria-hidden="true">↗</span></a><button type="button" class="copy" data-copy="'+url+'" aria-label="Copy '+name+' link"><span class="copy-symbol" aria-hidden="true"></span><span>Copy</span></button></div></article>';
   }
   function summary(){
     $('resultsLabel').textContent='Showing '+Math.min(limit,matches.length)+' of '+matches.length+' services';
