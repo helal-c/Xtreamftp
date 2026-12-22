@@ -131,16 +131,22 @@
   });
   const dialog=$('supportDialog');$('supportButton').addEventListener('click',()=>dialog.showModal());$('closeSupport').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  let movieModule;
   $('movieSearch').addEventListener('click',()=>{$('movieDialog').showModal();$('movieQuery').focus()});
-  $('movieForm').addEventListener('submit',e=>{
-    e.preventDefault();const query=$('movieQuery').value.trim();if(!query)return;
-    const results=$('movieResults');results.replaceChildren();
-    const sources=nodes.filter(n=>n.category==='ftp');
-    const supported=sources.filter(n=>typeof n.search_url==='string'&&n.search_url.includes('{query}')&&/^https?:\/\//i.test(n.search_url)&&safeUrl(n.search_url.replace('{query}',encodeURIComponent(query)))!=='#');
-    const buildLink=(n,url,text)=>{const a=document.createElement('a');a.textContent=text+' · '+n.name;a.href=safeUrl(url);a.target='_blank';a.rel='noopener noreferrer';results.append(a)};
-    const description=document.createElement('p');description.textContent=supported.length?supported.length+' configured search sources. Open results on each provider.':'No verified cross-server search endpoints are configured yet. Open a movie server to search its own catalog.';results.append(description);
-    for(const n of supported)buildLink(n,n.search_url.replace('{query}',encodeURIComponent(query)),'Search');
-    for(const n of sources.filter(n=>!supported.includes(n)))buildLink(n,n.direct_url||n.url,'Open catalog');
+  $('movieForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const query=$('movieQuery').value.trim();
+    if(query.length<2)return;
+    $('movieStatus').textContent='Searching movie titles…';
+    $('movieResults').replaceChildren();
+    $('movieSubmit').disabled=true;
+    try{
+      if(!movieModule)movieModule=import('./movie-search.js?v=7.0.1').catch(e=>{movieModule=null;throw e});
+      const module=await movieModule;
+      await module.searchMovies(query);
+    }catch{
+      $('movieStatus').textContent='Movie search is unavailable. Please try again.';
+    }finally{$('movieSubmit').disabled=false}
   });
   function showPreview(n){
     if(!n)return;
@@ -196,4 +202,5 @@
   window.addEventListener('appinstalled',()=>install.hidden=true);
   if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
+
 
