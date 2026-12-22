@@ -13,11 +13,11 @@
   <link rel="icon" href="assets/icons/xtremex-tab.png" sizes="64x64">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="assets/css/premium.css?v=6.0.0">
+  <link rel="stylesheet" href="assets/css/premium.css?v=7.0.0">
   <title>XtremeX Communication | FTP & Live TV</title>
   <script defer src="assets/js/catalog.js?v=6.0.3"></script>
-  <script defer src="assets/js/line-health.js?v=5.0.0"></script>
-  <script defer src="assets/js/premium.js?v=6.0.1"></script>
+  <script defer src="assets/js/line-health.js?v=7.0.0"></script>
+  <script defer src="assets/js/premium.js?v=7.0.0"></script>
 </head>
 <body>
   <a class="skip-link" href="#directory">Skip to directory</a>
@@ -28,7 +28,7 @@
         <a href="http://172.19.178.178/speedtest/index.html" target="_blank" rel="noopener noreferrer">Speed test</a>
         <a href="https://xtremexbd.com" target="_blank" rel="noopener noreferrer">Shop</a>
         <a href="https://testbilling.xtremexbd.com/" target="_blank" rel="noopener noreferrer">Bill payment</a>
-        <button id="installAppBtn" type="button" hidden>Install app</button>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">☾ <span>Dark</span></button><button id="installAppBtn" type="button" hidden>Install app</button>
         <button class="support-button" id="supportButton" type="button">Customer support <span aria-hidden="true">↗</span></button>
       </nav>
     </div>
@@ -36,8 +36,8 @@
   <main class="wrap">
     <section class="hero">
       <div class="hero-main">
-        <h1>FTP &amp; Live TV</h1>
-        <p>Browse your XtremeX entertainment and network services.</p>
+        <h1>FTP &amp; <span>Live TV</span></h1>
+        <p>Your entertainment, apps and network services in one place.</p>
       </div>
       <div class="overview">
         
@@ -47,7 +47,7 @@
           <div class="metric"><span>Server health</span><strong id="systemHealthText">—</strong><small id="systemHealthStatus">Awaiting check</small></div>
           <div class="metric"><span>Median HTTP</span><strong id="dynamicPing">—</strong><small id="headerUptime">UPTIME (24H): —</small></div>
         </div>
-        <div class="check-line"><button type="button" id="lineHealthCheck">Check connection <span aria-hidden="true">↻</span></button><small id="lineHealthSource" role="status">Run a check to see reachable servers.</small></div>
+        <div class="check-line"><button type="button" id="lineHealthCheck">Check connection <span aria-hidden="true">↻</span></button><button type="button" id="healthDetails">Health history</button><small id="lineHealthSource" role="status">Run a check to see reachable servers.</small></div>
       </div>
     </section>
     <aside class="notice" aria-label="Customer announcement"><span class="notice-icon" aria-hidden="true">i</span><p lang="bn">সম্মানিত গ্রাহক, নির্ধারিত সময়ে বিল পরিশোধ করুন। নতুন সংযোগ বা রিচার্জের জন্য <a href="tel:+8801864228999">01864228999</a> নম্বরে যোগাযোগ করুন।</p><a href="https://testbilling.xtremexbd.com/" target="_blank" rel="noopener noreferrer">Pay bill ↗</a></aside>
@@ -64,10 +64,14 @@
         <button type="button" data-cat="apps" aria-pressed="false">Apps <span id="count-apps">—</span></button>
         <button type="button" data-cat="tools" aria-pressed="false">Network tools <span id="count-tools">—</span></button>
       </nav>
-      <div class="local-info"><strong>BDIX access:</strong> Some servers work only on the XtremeX network. If an HTTP link cannot open, check your connection and use the direct address.</div>
+      <div class="smart-toolbar" aria-label="Directory preferences">
+      <div class="view-filters" id="viewFilters"><button type="button" data-view="all" aria-pressed="true">All</button><button type="button" data-view="favorites" aria-pressed="false">☆ Saved <span id="favoriteCount"></span></button><button type="button" data-view="recent" aria-pressed="false">History</button><button type="button" data-view="popular" aria-pressed="false">Most opened</button></div>
+      <div class="view-controls"><label for="statusFilter" class="sr-only">Server status</label><select id="statusFilter"><option value="all">Any status</option><option value="online">Online / responded</option><option value="offline">Offline</option><option value="unknown">Unverified</option></select><label for="sortOrder" class="sr-only">Sort servers</label><select id="sortOrder"><option value="default">Default order</option><option value="fastest">Fastest measured</option><option value="uptime">Highest uptime</option><option value="name">Name A–Z</option></select><button id="movieSearch" type="button">Find movies</button><button id="layoutToggle" type="button" aria-pressed="false">☷ Compact</button></div>
+    </div>
+    <div class="local-info"><strong>BDIX access:</strong> Some servers work only on the XtremeX network. If an HTTP link cannot open, check your connection and use the direct address.</div>
       <noscript><p class="empty">JavaScript is needed for this directory. <a href="classic.html">Open classic layout</a>.</p></noscript>
       <div class="cards" id="cardsGrid"></div>
-      <div id="noResults" class="empty" hidden>No matching servers. Try another name or IP address. <button type="button" id="resetSearch">Clear search</button></div>
+      <div id="noResults" class="empty" hidden>No matching servers. Try another name or IP address. <button type="button" id="resetSearch">Reset filters</button></div>
       <div class="pagination"><button class="secondary-button" id="loadMore" type="button" hidden>Show more servers <span aria-hidden="true">↓</span></button></div>
     </section>
     <aside class="shop-promo">
@@ -78,9 +82,14 @@
   <footer class="site-footer"><div class="wrap footer-grid">
     <div><strong>XtremeX Communication</strong><p>House: 50, Chandalvoug, Uttara, Turag, Dhaka-1230.</p></div>
     <div><strong>Support</strong><a href="tel:+8801864228999">01864228999</a><a href="tel:+8801534333278">01534333278</a><a href="tel:+8801932093506">01932093506</a><a href="https://chat.whatsapp.com/IiZSq5by2rbARt3zdAwaES" target="_blank" rel="noopener noreferrer">WhatsApp group ↗</a></div>
-    <div><strong>Quick links</strong><a href="https://xtreamcommunication.vercel.app/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://testbilling.xtremexbd.com/" target="_blank" rel="noopener noreferrer">Customer portal ↗</a><a href="classic.html">Classic layout</a><a href="design2.html">Theme 2</a><a href="design3.html">Theme 3</a></div>
+    <div><strong>Quick links</strong><a href="https://xtreamcommunication.vercel.app/" target="_blank" rel="noopener noreferrer">Website ↗</a><a href="https://testbilling.xtremexbd.com/" target="_blank" rel="noopener noreferrer">Customer portal ↗</a><button type="button" class="footer-button" id="catalogEditor">Manage catalog draft</button><a href="classic.html">Classic layout</a><a href="design2.html">Theme 2</a><a href="design3.html">Theme 3</a></div>
   </div><div class="wrap copyright">© 2026 XtremeX Communication</div></footer>
   <dialog id="supportDialog"><div class="dialog-heading"><h2>Customer support</h2><button id="closeSupport" aria-label="Close support" type="button">×</button></div><p>Contact XtremeX Communication</p><div class="dialog-links"><a href="tel:+8801864228999">Call 01864228999</a><a href="tel:+8801534333278">Call 01534333278</a><a href="tel:+8801932093506">Call 01932093506</a><a href="https://chat.whatsapp.com/IiZSq5by2rbARt3zdAwaES" target="_blank" rel="noopener noreferrer">WhatsApp support ↗</a><a href="https://testbilling.xtremexbd.com/" target="_blank" rel="noopener noreferrer">Customer portal ↗</a></div><p>House: 50, Chandalvoug, Uttara, Turag, Dhaka-1230.</p></dialog>
+  <dialog id="healthDialog" class="wide-dialog"><div class="dialog-heading"><h2>Connection history</h2><button type="button" data-close="healthDialog" aria-label="Close">×</button></div><p>Measurements from the XtremeX line probe or this browser. No data is fabricated.</p><label for="historyServer">Service</label><select id="historyServer"></select><div class="history-chart" id="historyChart" role="img" aria-label="Measured HTTP response history"></div><div id="historyStats" role="status"></div><div class="monitor-controls"><button type="button" class="secondary-button" id="monitorToggle" aria-pressed="false">Enable auto checks</button><button type="button" class="secondary-button" id="alertsToggle" aria-pressed="false">Enable downtime alerts</button></div><p>Auto checks run while this page is open; notifications only report a confirmed line-probe outage. HTTP access can be blocked by your browser.</p></dialog>
+  <dialog id="catalogDialog" class="wide-dialog"><div class="dialog-heading"><h2>Catalog draft editor</h2><button type="button" data-close="catalogDialog" aria-label="Close">×</button></div><p>Prepare catalog changes on this device. Export the validated draft and publish it through the authorized GitHub repository; this editor does not change the live catalog.</p><label for="catalogEntry">Service</label><select id="catalogEntry"></select><form id="catalogForm"><label for="draftName">Service name</label><input id="draftName" required maxlength="100"><label for="draftUrl">Primary URL</label><input id="draftUrl" required><label for="draftDirect">Direct URL</label><input id="draftDirect"><label for="draftOfficial">Official website (optional)</label><input id="draftOfficial"><label for="draftBadge">Information (optional)</label><input id="draftBadge" maxlength="150"><label for="draftSearch">Provider-supported movie search URL (optional; use {query} placeholder)</label><input id="draftSearch"><label for="draftPreview">Authorized HTTPS MP4/WebM preview URL (optional)</label><input id="draftPreview"><label for="draftCategory">Category</label><select id="draftCategory"><option value="0">Live TV</option><option value="1">FTP &amp; Movies</option><option value="2">BDIX TV</option><option value="3">Apps</option></select><div class="monitor-controls"><button class="primary-button" type="submit">Save draft</button><button type="button" class="secondary-button" id="newEntry">New service</button><button type="button" class="secondary-button" id="removeEntry">Remove from draft</button></div></form><div id="draftStatus" role="status"></div><div class="monitor-controls"><button class="secondary-button" id="exportCatalog" type="button">Export catalog.js</button><button class="secondary-button" id="resetDraft" type="button">Reset draft</button><a href="https://github.com/helal-c/Xtreamftp/edit/main/assets/js/catalog.js" target="_blank" rel="noopener noreferrer">Open GitHub editor ↗</a></div></dialog>
+  <dialog id="movieDialog" class="wide-dialog"><div class="dialog-heading"><h2>Find a movie</h2><button type="button" data-close="movieDialog" aria-label="Close">×</button></div><p>Search configured movie sources or open their own catalog. Cross-server title search needs a provider-supported search URL.</p><form id="movieForm"><label for="movieQuery">Movie title</label><input id="movieQuery" type="search" required maxlength="120" placeholder="Enter movie name"><button class="primary-button" type="submit">Find sources</button></form><div id="movieResults" class="source-results" role="status"></div></dialog>
+  <dialog id="mediaDialog"><div class="dialog-heading"><h2 id="mediaTitle">Media preview</h2><button type="button" data-close="mediaDialog" aria-label="Close">×</button></div><video id="mediaPlayer" controls playsinline preload="none" hidden></video><p id="mediaHelp"></p><a class="primary-button" id="mediaDirect" target="_blank" rel="noopener noreferrer">Open source ↗</a></dialog>
   <div id="toast" role="status" hidden></div>
 </body>
 </html>
+
